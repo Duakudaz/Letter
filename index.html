@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>for a special someone</title>
+
+<style>
+:root{
+  --pink:#f7b7cc;
+  --pink2:#ffdbe8;
+  --rose:#d96b91;
+  --ink:#3b2c33;
+  --paper:#fffafc;
+  --shadow:rgba(121, 45, 75, .24);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255, 189, 211, .55), transparent 26%),
+    radial-gradient(circle at 85% 14%, rgba(255, 224, 235, .8), transparent 25%),
+    linear-gradient(180deg, #fff 0%, #ffeaf1 100%);
+  color:var(--ink);
+  overflow:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(217,107,145,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217,107,145,.04) 1px, transparent 1px);
+  background-size:34px 34px;
+  pointer-events:none;
+}
+
+.petal{
+  position:fixed;
+  top:-12vh;
+  width:12px;
+  height:16px;
+  border-radius:70% 0 70% 0;
+  background:rgba(247,183,204,.75);
+  animation:fall linear infinite;
+  pointer-events:none;
+  z-index:0;
+}
+
+@keyframes fall{
+  from{transform:translate3d(0,-10vh,0) rotate(0deg)}
+  to{transform:translate3d(var(--x),112vh,0) rotate(560deg)}
+}
+
+.app{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:18px;
+}
+
+.kicker{
+  font-size:11px;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:var(--rose);
+}
+
+h1{
+  margin:8px 0 0;
+  font-weight:400;
+  font-size:clamp(30px, 8vw, 54px);
+  line-height:1;
+}
+
+.book-wrap{
+  perspective:1600px;
+  width:min(720px, 94vw);
+  height:min(520px, 62vh);
+  position:relative;
+}
+
+.book{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  padding:clamp(30px, 7vw, 58px);
+  border-radius:26px;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(247,183,204,.18), transparent 20%),
+    radial-gradient(circle at 92% 88%, rgba(217,107,145,.14), transparent 22%),
+    linear-gradient(135deg, #fff 0%, var(--paper) 100%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 28px 80px var(--shadow);
+  backface-visibility:hidden;
+  transform-origin:left center;
+  opacity:0;
+  pointer-events:none;
+  transform:rotateY(8deg) translateX(10px);
+  transition:transform .8s cubic-bezier(.2,.8,.2,1), opacity .45s ease;
+  overflow:hidden;
+}
+
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:rotateY(0) translateX(0);
+}
+
+.page.turning-next{
+  opacity:0;
+  transform:rotateY(-92deg) translateX(-10px);
+}
+
+.page.turning-prev{
+  opacity:0;
+  transform:rotateY(92deg) translateX(10px);
+}
+
+.page::before{
+  content:"✦";
+  position:absolute;
+  top:22px;
+  left:24px;
+  font-size:23px;
+  color:rgba(217,107,145,.42);
+}
+
+.page::after{
+  content:"♡";
+  position:absolute;
+  bottom:20px;
+  right:24px;
+  font-size:22px;
+  color:rgba(217,107,145,.42);
+}
+
+.rose{
+  position:absolute;
+  width:98px;
+  height:98px;
+  opacity:.16;
+  pointer-events:none;
+}
+
+.rose.left{left:-24px; bottom:28px; transform:rotate(-20deg)}
+.rose.right{right:-20px; top:35px; transform:rotate(23deg)}
+
+.text{
+  position:relative;
+  z-index:1;
+  font-size:clamp(19px, 4.6vw, 25px);
+  line-height:1.75;
+  white-space:normal;
+}
+
+.cover-page{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  gap:14px;
+  height:100%;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 220, 234, .95), transparent 24%),
+    radial-gradient(circle at 80% 85%, rgba(247,183,204,.35), transparent 22%),
+    linear-gradient(145deg, #fff7fa 0%, #ffe6ef 100%);
+}
+
+.cover-small{
+  font-size:12px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--rose);
+}
+
+.cover-title{
+  font-size:clamp(34px, 9vw, 64px);
+  font-weight:400;
+  line-height:1.02;
+  margin:0;
+}
+
+.cover-sub{
+  font-size:clamp(15px, 3.5vw, 20px);
+  color:#8a5c6b;
+  font-style:italic;
+  max-width:420px;
+  line-height:1.6;
+}
+
+.cover-mark{
+  font-size:38px;
+  color:rgba(217,107,145,.65);
+}
+
+.cursor{
+  display:inline-block;
+  width:2px;
+  height:1.1em;
+  background:var(--rose);
+  vertical-align:-.15em;
+  margin-left:2px;
+  animation:blink .75s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0}
+}
+
+.page-number{
+  position:absolute;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:12px;
+  color:#a46b7d;
+  letter-spacing:.15em;
+}
+
+.controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+button{
+  border:0;
+  background:#fff;
+  color:#5c3442;
+  border:1px solid rgba(217,107,145,.22);
+  padding:11px 17px;
+  border-radius:999px;
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:15px;
+  box-shadow:0 10px 25px rgba(121, 45, 75, .12);
+  cursor:pointer;
+}
+
+button.primary{
+  background:var(--pink);
+  color:#4b2633;
+}
+
+button:active{
+  transform:translateY(1px);
+}
+
+.hint{
+  margin-top:10px;
+  text-align:center;
+  color:#9b6476;
+  font-size:13px;
+}
+
+@media (max-height:720px){
+  .book-wrap{height:56vh}
+  .title{margin-bottom:12px}
+  .controls{margin-top:14px}
+  .text{line-height:1.55}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <div class="title">
+    <div class="kicker">a letter for</div>
+    <h1>You</h1>
+  </div>
+
+  <div class="book-wrap">
+    <div class="book" id="book">
+
+      <section class="page active">
+        <div class="cover-page">
+          <div class="cover-mark">✿</div>
+          <div class="cover-small">for a special someone</div>
+          <h2 class="cover-title">A Letter<br>For You</h2>
+          <div class="cover-sub">bound in petals, quiet ink, and the things a heart tries to say softly</div>
+          <div class="cover-mark">♡</div>
+        </div>
+        <div class="page-number">cover</div>
+      </section>
+
+      <section class="page" data-text="I may only be a poet,<br>With a pair of hands that bloom ink,<br>And a mouth—<br>that learned to bleed language.">
+        <svg class="rose right" viewBox="0 0 100 100"><path fill="#d96b91" d="M50 12c10 12 12 25 4 35 13-6 25-1 33 12-16 0-28 5-35 17 1-14-5-24-18-30 13-2 20-13 16-34z"/></svg>
+        <div class="text"></div><div class="page-number">01</div>
+      </section>
+
+      <section class="page" data-text="And oh god—<br>For you?">
+        <svg class="rose left" viewBox="0 0 100 100"><path fill="#d96b91" d="M50 12c10 12 12 25 4 35 13-6 25-1 33 12-16 0-28 5-35 17 1-14-5-24-18-30 13-2 20-13 16-34z"/></svg>
+        <div class="text"></div><div class="page-number">02</div>
+      </section>
+
+      <section class="page" data-text="I'd write on things that refuse me,<br>Write your name on the surface of water,<br>stitch syllables into the wind<br>and call it a body.">
+        <svg class="rose right" viewBox="0 0 100 100"><path fill="#d96b91" d="M50 12c10 12 12 25 4 35 13-6 25-1 33 12-16 0-28 5-35 17 1-14-5-24-18-30 13-2 20-13 16-34z"/></svg>
+        <div class="text"></div><div class="page-number">03</div>
+      </section>
+
+      <section class="page" data-text="And if I must say more—">
+        <div class="text"></div><div class="page-number">04</div>
+      </section>
+
+      <section class="page" data-text="Let me press this love<br>into places that refuse to keep me—<br>a shadow,<br>and I’ll raise it into a skyline,">
+        <svg class="rose left" viewBox="0 0 100 100"><path fill="#d96b91" d="M50 12c10 12 12 25 4 35 13-6 25-1 33 12-16 0-28 5-35 17 1-14-5-24-18-30 13-2 20-13 16-34z"/></svg>
+        <div class="text"></div><div class="page-number">05</div>
+      </section>
+
+      <section class="page" data-text="A map without its blues,<br>And I'll drag a sail across its droughts<br>Even a pen with no blood,<br>yet—">
+        <svg class="rose right" viewBox="0 0 100 100"><path fill="#d96b91" d="M50 12c10 12 12 25 4 35 13-6 25-1 33 12-16 0-28 5-35 17 1-14-5-24-18-30 13-2 20-13 16-34z"/></svg>
+        <div class="text"></div><div class="page-number">06</div>
+      </section>
+
+      <section class="page" data-text="I'll force it to bleed for you.<br>If that isn't enough—">
+        <div class="text"></div><div class="page-number">07</div>
+      </section>
+
+      <section class="page" data-text="Then listen.<br>As the symphony of my love sings,<br>Hoping that—<br>you'd enjoy the beauty that it brings.">
+        <svg class="rose left" viewBox="0 0 100 100"><path fill="#d96b91" d="M50 12c10 12 12 25 4 35 13-6 25-1 33 12-16 0-28 5-35 17 1-14-5-24-18-30 13-2 20-13 16-34z"/></svg>
+        <div class="text"></div><div class="page-number">08</div>
+      </section>
+
+      <section class="page" data-text="how my chest holds sound<br>it cannot contain,<br>how it spills your name<br>Over again, and again,">
+        <svg class="rose right" viewBox="0 0 100 100"><path fill="#d96b91" d="M50 12c10 12 12 25 4 35 13-6 25-1 33 12-16 0-28 5-35 17 1-14-5-24-18-30 13-2 20-13 16-34z"/></svg>
+        <div class="text"></div><div class="page-number">09</div>
+      </section>
+
+      <section class="page" data-text="Because that's every poet's dream.<br>To show you what it means to write,<br>So I spent my life translating the silence—<br>into something you can finally hear.<br><br>— Your poet">
+        <svg class="rose left" viewBox="0 0 100 100"><path fill="#d96b91" d="M50 12c10 12 12 25 4 35 13-6 25-1 33 12-16 0-28 5-35 17 1-14-5-24-18-30 13-2 20-13 16-34z"/></svg>
+        <div class="text"></div><div class="page-number">10</div>
+      </section>
+
+      <section class="page">
+        <div class="cover-page">
+          <div class="cover-mark">♡</div>
+          <div class="cover-small">the end</div>
+          <h2 class="cover-title">Thank You<br>For Reading</h2>
+          <div class="cover-sub">may these pages stay with you a little longer than silence does</div>
+          <div class="cover-mark">✿</div>
+        </div>
+        <div class="page-number">end cover</div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prevPage()">Previous</button>
+    <button class="primary" onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="hint">tap next slowly — the pages turn and the words are typed for you</div>
+</div>
+
+<script>
+const pages = [...document.querySelectorAll(".page")];
+let current = 0;
+let typingTimer = null;
+
+function isTypedPage(page){
+  return page.hasAttribute("data-text");
+}
+
+function typePage(page){
+  clearInterval(typingTimer);
+  const textBox = page.querySelector(".text");
+  if(!textBox || !isTypedPage(page)) return;
+
+  const raw = page.dataset.text;
+  textBox.innerHTML = "";
+  let i = 0;
+
+  function step(){
+    if(i >= raw.length){
+      clearInterval(typingTimer);
+      textBox.innerHTML = raw;
+      return;
+    }
+
+    if(raw.slice(i, i + 4) === "<br>"){
+      textBox.innerHTML += "<br>";
+      i += 4;
+    } else {
+      textBox.innerHTML += raw[i];
+      i++;
+    }
+
+    if(i < raw.length){
+      textBox.innerHTML += '<span class="cursor"></span>';
+      setTimeout(() => {
+        const c = textBox.querySelector(".cursor");
+        if(c) c.remove();
+      }, 28);
+    }
+  }
+
+  typingTimer = setInterval(step, 38);
+}
+
+function showPage(next, direction){
+  if(next === current) return;
+  clearInterval(typingTimer);
+
+  const oldPage = pages[current];
+  const newPage = pages[next];
+
+  oldPage.classList.add(direction === "next" ? "turning-next" : "turning-prev");
+  oldPage.classList.remove("active");
+
+  setTimeout(() => {
+    oldPage.classList.remove("turning-next", "turning-prev");
+    newPage.classList.add("active");
+    current = next;
+    if(isTypedPage(newPage)) typePage(newPage);
+  }, 420);
+}
+
+function nextPage(){
+  if(current < pages.length - 1) showPage(current + 1, "next");
+}
+
+function prevPage(){
+  if(current > 0) showPage(current - 1, "prev");
+}
+
+for(let i=0;i<38;i++){
+  const p=document.createElement("div");
+  p.className="petal";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(7+Math.random()*9)+"s";
+  p.style.animationDelay=(-Math.random()*12)+"s";
+  p.style.setProperty("--x",(Math.random()*120-60)+"px");
+  p.style.opacity=.35+Math.random()*.45;
+  document.body.appendChild(p);
+}
+
+if(isTypedPage(pages[current])) typePage(pages[current]);
+</script>
+</body>
+</html>
